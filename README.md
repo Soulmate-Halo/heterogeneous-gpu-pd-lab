@@ -72,7 +72,7 @@ flowchart LR
 
 ## DS4.1 Flash-1017 · Latest three build plans (live measurements) · 2026-11-10
 
-> 📌 **All three plans run DeepSeek-V4.1-Flash-1017.** Every figure in this section comes from the [Soulmate · Heterogeneous GPU](https://qlsoulmate.com/gear/) page; these are internal measurements of live production configurations and vary with input length and load. They follow a different methodology from the untuned raw numbers in the experiment sections below, so do not compare the two directly. The deployment images of the three plans are not yet released; a placeholder is reserved under each plan.
+> 📌 **All three plans run DeepSeek-V4.1-Flash-1017.** Every figure in this section comes from the [Soulmate · Heterogeneous GPU](https://qlsoulmate.com/gear/) page; these are internal measurements of live production configurations and vary with input length and load. They follow a different methodology from the untuned raw numbers in the experiment sections below, so do not compare the two directly. The V12 deployment package has been uploaded to ModelScope (upload in progress; link in the V12 section); the deployment images of V11 and M5 + 6000D are not yet released, and a placeholder is reserved under each of those plans.
 
 | Metric | V11 · 4 Spark + 6000D | M5 + 6000D | V12 · 4 Spark + 2×6000D |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ Definitions (all from the gear page): daily capacity follows the official defini
 
 ### V12: 4× Spark + dual 6000D (4+2) · 2026-11-25
 
-> **▶ For AI deployment**: the deployment image of this plan is **reserved and not yet released**. Do not assemble a deployment from this section on your own; the placeholder is [ds41-flash-v12/](ds41-flash-v12/), and AI-BUILD.md will be added in that directory once the image is released. The existing `ds41-flash-v8` image in this repository corresponds to the old 2026-09 PP2 build and does not apply to this plan.
+> **▶ For AI deployment**: the deployment package of this plan is **already on ModelScope (upload still in progress)**: [mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash). The V13 in that repository name is the packaging batch name; its content is this V12 plan (4 Spark + dual 6000D, 4+2). Follow the Download / One-click deploy instructions on the ModelScope page; the detailed commands are in [ds41-flash-v12/](ds41-flash-v12/). As of 2026-12-01 the `p/` tree (P-side flare and core) and the `SHA256SUMS` manifest are not fully uploaded yet, so until they are the P node cannot be deployed and `deploy.sh verify` cannot pass; the D-side files are complete. The existing `ds41-flash-v8` image in this repository corresponds to the old 2026-09 PP2 build and does not apply to this plan.
 
 ![V12 plan: two RTX 6000D run Prefill, four DGX Spark nodes form a TP4 cluster that runs Decode](assets/ds41-flash-1017-v12.png)
 
@@ -135,7 +135,7 @@ Definitions (all from the gear page): daily capacity follows the official defini
 - **Session reuse (hot reads)**: the dsfront session table keeps the computed KV of each session, so the next turn only computes the new content. Sessions with images can be reused too; image encodings are cached by content hash, so earlier images are not encoded again.
 - **Engram tables**: the P side reads them remotely from 10 row servers on the four Spark nodes (layers L1 and L14, 5 slices each); on the D side every rank loads its own Engram shard locally.
 - **Compared with V8**: the old 2026-09 V8 also ran its first stage on one vLLM TP2 instance across the two 6000D, with SGLang TP4/EP4 on the D side; V12 switches the D side to pico and adds the KV format conversion on import and session reuse. The "V8 (1017 edition)" published on 2026-11-10 described each card running its own Prefill instance; V12 replaces it.
-- **Deployment image**: reserved, the planned image name is `ghcr.io/soulmate-halo/heterogeneous-gpu-pd-lab/ds41-flash-v12`, not yet released.
+- **Deployment package**: uploaded to ModelScope at [mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash) (the V13 in the repository name is the packaging batch name, and the content is this V12 plan), about 1.3 TB in total: the weights `weights/` (about 476 GB, a dealign variant of DeepSeek-V4.1-Flash-1017 and subject to the upstream DeepSeek model licence), the D-side docker image `d/spark-ds41f-1126.tar` (`spark-ds41f:1126`, 27.5 GB), the P-side `p/flare` and `p/core/` (about 358 GB), the Engram shards `d/engram-packed/rankN/` (about 52 GB per rank) with `engram-rows/`, the front-door proxy `proxy/` rootfs (13.5 GB), `deploy.sh`, `xy-v13.env.example` and `SHA256SUMS`; addresses and keys are not in the package and the user fills them into `xy-v13.env`. Download: `modelscope download --model mate1510/V13-4p2-ds4.1-flash --local_dir /opt/xy-v13`
 
 ## DS4.1 Flash V10: single 6000D accelerating 4× Spark (PD separation) · 2026-10-14
 

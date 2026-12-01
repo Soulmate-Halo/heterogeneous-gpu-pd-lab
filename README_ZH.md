@@ -72,7 +72,7 @@ flowchart LR
 
 ## DS4.1 Flash-1017 · 最新三套搭建方案（在线实测） · 2026-11-10
 
-> 📌 **模型统一为 DeepSeek-V4.1-Flash-1017**。本节数据全部取自 [器灵 Soulmate · 异构GPU](https://qlsoulmate.com/gear/) 页，是线上生产配置的内部实测，随输入长度与负载波动；与下方各实验章节的未调参裸数据口径不同，不要混合对比。三套方案的部署镜像暂未发布，已在各方案下预留镜像位。
+> 📌 **模型统一为 DeepSeek-V4.1-Flash-1017**。本节数据全部取自 [器灵 Soulmate · 异构GPU](https://qlsoulmate.com/gear/) 页，是线上生产配置的内部实测，随输入长度与负载波动；与下方各实验章节的未调参裸数据口径不同，不要混合对比。V12 部署包已上传魔搭（上传中，链接见 V12 小节）；V11 与 M5 + 6000D 的部署镜像暂未发布，已在方案下预留镜像位。
 
 | 指标 | V11 · 4 Spark + 6000D | M5 + 6000D | V12 · 4 Spark + 2×6000D |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ flowchart LR
 
 ### V12：4 机 Spark + 双卡 6000D（4+2） · 2026-11-25
 
-> **▶ 让 AI 部署**：本方案部署镜像**预留中、暂未发布**，请不要根据本节自行拼装部署；镜像位见 [ds41-flash-v12/](ds41-flash-v12/)，发布后在该目录补充 AI-BUILD.md。仓库现有 `ds41-flash-v8` 镜像对应 2026-09 旧版 PP2，不适用于本方案。
+> **▶ 让 AI 部署**：本方案部署包**已上传魔搭（仍在上传中）**：[mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash)。魔搭仓库名里的 V13 是打包批次名，内容就是本节这套 V12（4 机 Spark + 双卡 6000D，4+2）方案。按魔搭页 README 的 Download / One-click deploy 操作，详细命令见 [ds41-flash-v12/](ds41-flash-v12/)。截至 2026-12-01，包内 `p/`（P 端 flare 与 core）与校验清单 `SHA256SUMS` 尚未传完，传完前 P 节点无法部署，`deploy.sh verify` 也无法通过；D 端文件已齐。仓库现有 `ds41-flash-v8` 镜像对应 2026-09 旧版 PP2，不适用于本方案。
 
 ![V12 方案图：两张 RTX 6000D 负责 Prefill，四台 DGX Spark 组成 TP4 集群负责 Decode](assets/ds41-flash-1017-v12.png)
 
@@ -135,7 +135,7 @@ flowchart LR
 - **会话复用（热读）**：dsfront 会话表保留每个会话已算好的 KV，下一轮只算新增内容。带图会话同样能复用，图片编码结果按内容哈希缓存，历史图片不再重复编码。
 - **Engram 表**：P 端从 4 台 Spark 上的 10 个行服务远程读表（L1、L14 两层各切 5 片）；D 端每个 rank 在本地加载自己的 Engram 分片。
 - **相对 V8**：2026-09 的旧 V8 同样由两张 6000D 组成一个 vLLM TP2 实例算首段，D 端是 SGLang TP4/EP4；V12 把 D 端换成 pico，新增 KV 格式转换导入与会话复用。2026-11-10 发布的「V8（1017 版）」按两张卡各跑一个独立 Prefill 实例来写，现由 V12 取代。
-- **部署镜像**：预留，规划镜像名 `ghcr.io/soulmate-halo/heterogeneous-gpu-pd-lab/ds41-flash-v12`，暂未发布。
+- **部署包**：已上传魔搭 [mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash)（仓库名 V13 为打包批次名，内容即本节 V12 方案），全量约 1.3 TB：权重 `weights/`（约 476 GB，DeepSeek-V4.1-Flash-1017 的 dealign 变体，受上游 DeepSeek 模型许可约束）、D 端 docker 镜像 `d/spark-ds41f-1126.tar`（`spark-ds41f:1126`，27.5 GB）、P 端 `p/flare` 与 `p/core/`（约 358 GB）、Engram 分片 `d/engram-packed/rankN/`（每 rank 约 52 GB）与 `engram-rows/`、前门代理 `proxy/` rootfs（13.5 GB）、`deploy.sh`、`xy-v13.env.example`、`SHA256SUMS`；地址与密钥不在包内，由使用者自行填入 `xy-v13.env`。下载：`modelscope download --model mate1510/V13-4p2-ds4.1-flash --local_dir /opt/xy-v13`
 
 ## DS4.1 Flash V10：单卡 6000D 加速 4 机 Spark（PD 分离） · 2026-10-14
 
