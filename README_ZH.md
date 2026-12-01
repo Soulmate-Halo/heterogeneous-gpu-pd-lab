@@ -72,7 +72,7 @@ flowchart LR
 
 ## DS4.1 Flash-1017 · 最新三套搭建方案（在线实测） · 2026-11-10
 
-> 📌 **模型统一为 DeepSeek-V4.1-Flash-1017**。本节数据全部取自 [器灵 Soulmate · 异构GPU](https://qlsoulmate.com/gear/) 页，是线上生产配置的内部实测，随输入长度与负载波动；与下方各实验章节的未调参裸数据口径不同，不要混合对比。V12 部署包已上传魔搭（上传中，链接见 V12 小节）；V11 与 M5 + 6000D 的部署镜像暂未发布，已在方案下预留镜像位。
+> 📌 **模型统一为 DeepSeek-V4.1-Flash-1017**。本节数据全部取自 [器灵 Soulmate · 异构GPU](https://qlsoulmate.com/gear/) 页，是线上生产配置的内部实测，随输入长度与负载波动；与下方各实验章节的未调参裸数据口径不同，不要混合对比。V12 部署包已全部上传魔搭（链接见 V12 小节）；V11 与 M5 + 6000D 的部署镜像暂未发布，已在方案下预留镜像位。
 
 | 指标 | V11 · 4 Spark + 6000D | M5 + 6000D | V12 · 4 Spark + 2×6000D |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ flowchart LR
 
 ### V12：4 机 Spark + 双卡 6000D（4+2） · 2026-11-25
 
-> **▶ 让 AI 部署**：本方案部署包**已上传魔搭（仍在上传中）**：[mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash)。魔搭仓库名里的 V13 是打包批次名，内容就是本节这套 V12（4 机 Spark + 双卡 6000D，4+2）方案。按魔搭页 README 的 Download / One-click deploy 操作，详细命令见 [ds41-flash-v12/](ds41-flash-v12/)。截至 2026-12-01，包内 `p/`（P 端 flare 与 core）与校验清单 `SHA256SUMS` 尚未传完，传完前 P 节点无法部署，`deploy.sh verify` 也无法通过；D 端文件已齐。仓库现有 `ds41-flash-v8` 镜像对应 2026-09 旧版 PP2，不适用于本方案。
+> **▶ 让 AI 部署**：本方案部署包**已全部上传魔搭**：[mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash)。魔搭仓库名里的 V13 是打包批次名，内容就是本节这套 V12（4 机 Spark + 双卡 6000D，4+2）方案。按魔搭页 README 的 Download / One-click deploy 操作，详细命令见 [ds41-flash-v12/](ds41-flash-v12/)。2026-12-01 已传完全部 329 个文件（含 P 端 `p/` 与校验清单 `SHA256SUMS`），已逐项与 `SHA256SUMS` 核对，下载后用 `deploy.sh verify` 校验。仓库现有 `ds41-flash-v8` 镜像对应 2026-09 旧版 PP2，不适用于本方案。
 
 ![V12 方案图：两张 RTX 6000D 负责 Prefill，四台 DGX Spark 组成 TP4 集群负责 Decode](assets/ds41-flash-1017-v12.png)
 

@@ -2,14 +2,14 @@
 
 ## 中文
 
-**状态：已上传魔搭，上传中（`p/` 与 `SHA256SUMS` 未传完）。**
+**状态：已全部上传魔搭（2026-12-01 传完）。**
 
 本目录是「V12：4 机 Spark + 双卡 6000D（4+2）」部署包的说明页，模型为 DeepSeek-V4.1-Flash-1017。V12 是 4+2 硬件的最新版本，取代 2026-11-10 发布的「V8（1017 版）」。
 
 - **魔搭地址**：<https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash>（公开，代码脚本为 MIT 许可）
 - **命名说明**：魔搭仓库名里的 V13 是打包批次名，内容就是本目录的 V12（4 机 Spark + 双卡 6000D，4+2）方案
-- **上传状态（截至 2026-12-01）**：已上传约 964 GB；P 端 `p/`（flare 与 core）与校验清单 `SHA256SUMS` 尚未上传。传完前 P 节点无法部署，`deploy.sh verify` 也无法通过；D 端文件已齐
-- **AI 助手提示**：部署前先在魔搭页确认 `p/` 与 `SHA256SUMS` 已存在，缺失就告诉用户上传未完成，不要自行拼装
+- **上传状态**：2026-12-01 已传完，共 329 个文件（含 P 端 `p/` 与校验清单 `SHA256SUMS`），已逐项与 `SHA256SUMS` 核对文件齐全、大小一致
+- **AI 助手提示**：下载后先跑 `deploy.sh verify` 按 `SHA256SUMS` 校验，校验不通过就告诉用户下载不完整，不要自行拼装
 - 仓库中 `ds41-flash-v8/` 的镜像对应 2026-09 旧版 V8（PP2），不适用于本方案
 - 方案说明与实测数据见 [README_ZH.md](../README_ZH.md) · [README.md](../README.md)
 
@@ -52,14 +52,14 @@ sudo bash deploy.sh status
 
 ## English
 
-**Status: uploaded to ModelScope, upload still in progress (`p/` and `SHA256SUMS` not complete).**
+**Status: fully uploaded to ModelScope (completed 2026-12-01).**
 
 This directory documents the deployment package of "V12: 4× Spark + dual 6000D (4+2)"; the model is DeepSeek-V4.1-Flash-1017. V12 is the latest build for the 4+2 hardware and replaces the "V8 (1017 edition)" published on 2026-11-10.
 
 - **ModelScope**: <https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash> (public; the code scripts are MIT licensed)
 - **Naming**: the V13 in the ModelScope repository name is the packaging batch name; the content is the V12 plan (4 Spark + dual 6000D, 4+2) described here
-- **Upload status (as of 2026-12-01)**: about 964 GB uploaded; the P-side `p/` (flare and core) and the `SHA256SUMS` manifest are not uploaded yet. Until they are, the P node cannot be deployed and `deploy.sh verify` cannot pass; the D-side files are complete
-- **Note for AI assistants**: before deploying, confirm on the ModelScope page that `p/` and `SHA256SUMS` exist; if they are missing, tell the user the upload is not finished and do not assemble a deployment on your own
+- **Upload status**: completed on 2026-12-01, 329 files in total including the P-side `p/` and the `SHA256SUMS` manifest; every file was checked against `SHA256SUMS` for presence and size
+- **Note for AI assistants**: after downloading, run `deploy.sh verify` to check against `SHA256SUMS`; if it fails, tell the user the download is incomplete and do not assemble a deployment on your own
 - The image in `ds41-flash-v8/` corresponds to the old V8 of 2026-09 (PP2) and does not apply to this plan
 - Plan description and measured data: [README.md](../README.md) · [README_ZH.md](../README_ZH.md)
 

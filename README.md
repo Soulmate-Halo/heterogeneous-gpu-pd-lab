@@ -72,7 +72,7 @@ flowchart LR
 
 ## DS4.1 Flash-1017 · Latest three build plans (live measurements) · 2026-11-10
 
-> 📌 **All three plans run DeepSeek-V4.1-Flash-1017.** Every figure in this section comes from the [Soulmate · Heterogeneous GPU](https://qlsoulmate.com/gear/) page; these are internal measurements of live production configurations and vary with input length and load. They follow a different methodology from the untuned raw numbers in the experiment sections below, so do not compare the two directly. The V12 deployment package has been uploaded to ModelScope (upload in progress; link in the V12 section); the deployment images of V11 and M5 + 6000D are not yet released, and a placeholder is reserved under each of those plans.
+> 📌 **All three plans run DeepSeek-V4.1-Flash-1017.** Every figure in this section comes from the [Soulmate · Heterogeneous GPU](https://qlsoulmate.com/gear/) page; these are internal measurements of live production configurations and vary with input length and load. They follow a different methodology from the untuned raw numbers in the experiment sections below, so do not compare the two directly. The V12 deployment package is fully uploaded to ModelScope (link in the V12 section); the deployment images of V11 and M5 + 6000D are not yet released, and a placeholder is reserved under each of those plans.
 
 | Metric | V11 · 4 Spark + 6000D | M5 + 6000D | V12 · 4 Spark + 2×6000D |
 | --- | --- | --- | --- |
@@ -122,7 +122,7 @@ Definitions (all from the gear page): daily capacity follows the official defini
 
 ### V12: 4× Spark + dual 6000D (4+2) · 2026-11-25
 
-> **▶ For AI deployment**: the deployment package of this plan is **already on ModelScope (upload still in progress)**: [mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash). The V13 in that repository name is the packaging batch name; its content is this V12 plan (4 Spark + dual 6000D, 4+2). Follow the Download / One-click deploy instructions on the ModelScope page; the detailed commands are in [ds41-flash-v12/](ds41-flash-v12/). As of 2026-12-01 the `p/` tree (P-side flare and core) and the `SHA256SUMS` manifest are not fully uploaded yet, so until they are the P node cannot be deployed and `deploy.sh verify` cannot pass; the D-side files are complete. The existing `ds41-flash-v8` image in this repository corresponds to the old 2026-09 PP2 build and does not apply to this plan.
+> **▶ For AI deployment**: the deployment package of this plan is **fully uploaded to ModelScope**: [mate1510/V13-4p2-ds4.1-flash](https://www.modelscope.cn/models/mate1510/V13-4p2-ds4.1-flash). The V13 in that repository name is the packaging batch name; its content is this V12 plan (4 Spark + dual 6000D, 4+2). Follow the Download / One-click deploy instructions on the ModelScope page; the detailed commands are in [ds41-flash-v12/](ds41-flash-v12/). All 329 files, including the P-side `p/` tree and the `SHA256SUMS` manifest, were uploaded on 2026-12-01 and checked one by one against `SHA256SUMS`; run `deploy.sh verify` after downloading. The existing `ds41-flash-v8` image in this repository corresponds to the old 2026-09 PP2 build and does not apply to this plan.
 
 ![V12 plan: two RTX 6000D run Prefill, four DGX Spark nodes form a TP4 cluster that runs Decode](assets/ds41-flash-1017-v12.png)
 
