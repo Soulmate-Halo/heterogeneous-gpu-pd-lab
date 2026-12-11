@@ -1,3 +1,8 @@
+<p align=center>
+  <a href=https://qlsoulmate.com><img src=assets/hostbox-group-qr-2026.jpg width=170 alt=QR></a><br>
+  <b><a href=https://qlsoulmate.com>qlsoulmate.com</a></b> - GPU compute station, scan the QR to join the model-deployment group chat
+</p>
+
 # <img src="assets/soulmate-spirit.png" alt="Soulmate spirit" width="44" align="absmiddle"> Dense Acceleration · Heterogeneous GPU PD Lab
 
 [中文](README_ZH.md)

@@ -1,3 +1,8 @@
+<p align=center>
+  <a href=https://qlsoulmate.com><img src=assets/hostbox-group-qr-2026.jpg width=170 alt=QR></a><br>
+  <b><a href=https://qlsoulmate.com>qlsoulmate.com</a></b> | 算力站，扫码进模型搭建交流群
+</p>
+
 # <img src="assets/soulmate-spirit.png" alt="器灵 Soulmate 小灵魂" width="44" align="absmiddle"> 稠密加速 · 异构 GPU PD 实验室
 
 [English](README.md)
